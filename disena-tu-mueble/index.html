@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Diseña tu mueble a medida: precio y despiece al momento | Jurado Olmo</title>
+<meta name="description" content="Elige medidas, tablero y cantos, ve el precio con IVA y el despiece que entra en nuestra seccionadora y en el CNC. Cortado y canteado en Pozoblanco.">
+<link rel="preload" href="../fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../img/medallon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilos.css">
+<link rel="stylesheet" href="../disena.css">
+</head>
+<body>
+<div class="franja">Propuesta de web en revisión · la web oficial sigue en <a href="https://juradoolmo.com/">juradoolmo.com</a></div>
+<header class="cab">
+  <div class="wrap">
+    <a class="marca" href="../" aria-label="Jurado Olmo, inicio"><img class="disco" src="../img/medallon.svg" alt="" width="42" height="42"><img class="letras" src="../img/logotipo-claro.svg" alt="Jurado Olmo" width="200" height="28"></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../productos/">Productos</a>
+      <a href="../servicios/">Servicios</a>
+      <a href="./" aria-current="page">Diseña tu mueble</a>
+      <a href="../#nosotros">Nosotros</a>
+      <a href="../encuentranos/">Encuéntranos</a>
+    </nav>
+    <a class="boton amarillo" href="tel:+34957770645"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>957 77 06 45</span></a>
+  </div>
+</header>
+
+<main>
+<section class="campo-vino panel cab-cfg">
+  <div class="wrap">
+    <h1>Diseña tu mueble. Te decimos el precio y lo cortamos en Pozoblanco.</h1>
+    <p class="entradilla">Medidas exteriores, en milímetros. Eliges tablero y cantos, ves lo que cuesta con IVA y, en la otra cara, el despiece exacto que entra en nuestra seccionadora y en el CNC.</p>
+  </div>
+</section>
+
+<section class="cfg-zona">
+  <div class="wrap cfg-grid">
+    <form id="cfg" class="panel-cfg" novalidate>
+      <fieldset>
+        <legend><span>1</span>¿Qué mueble?</legend>
+        <div class="tipos">
+          <label><input type="radio" name="tipo" value="estanteria" data-nombre="Estantería" checked><svg viewBox="0 0 40 48" aria-hidden="true"><rect x="3" y="2" width="34" height="44"/><path d="M3 13h34M3 24h34M3 35h34"/></svg><span>Estantería</span></label>
+          <label><input type="radio" name="tipo" value="armario" data-nombre="Armario"><svg viewBox="0 0 40 48" aria-hidden="true"><rect x="3" y="2" width="34" height="44"/><path d="M20 2v44M16 22v6M24 22v6"/></svg><span>Armario</span></label>
+          <label><input type="radio" name="tipo" value="cajonera" data-nombre="Cajonera"><svg viewBox="0 0 40 48" aria-hidden="true"><rect x="3" y="2" width="34" height="44"/><path d="M3 13h34M3 24h34M3 35h34M17 7.5h6M17 18.5h6M17 29.5h6M17 40.5h6"/></svg><span>Cajonera</span></label>
+          <label><input type="radio" name="tipo" value="piezas" data-nombre="Piezas"><svg viewBox="0 0 40 48" aria-hidden="true"><rect x="3" y="4" width="20" height="26"/><rect x="26" y="4" width="11" height="40"/><rect x="3" y="33" width="20" height="11"/></svg><span>Tus piezas</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset data-no="piezas">
+        <legend><span>2</span>Medidas exteriores</legend>
+        <div class="medida"><label for="ancho">Ancho</label><input type="range" min="300" max="2400" step="10" value="800" data-par="ancho" aria-label="Ancho"><input id="ancho" name="ancho" type="number" min="300" max="2400" step="1" value="800" inputmode="numeric"><span>mm</span></div>
+        <div class="medida"><label for="alto">Alto</label><input type="range" min="300" max="2400" step="10" value="1800" data-par="alto" aria-label="Alto"><input id="alto" name="alto" type="number" min="300" max="2400" step="1" value="1800" inputmode="numeric"><span>mm</span></div>
+        <div class="medida"><label for="fondo">Fondo</label><input type="range" min="200" max="650" step="10" value="320" data-par="fondo" aria-label="Fondo"><input id="fondo" name="fondo" type="number" min="200" max="650" step="1" value="320" inputmode="numeric"><span>mm</span></div>
+        <p class="ayuda">Mide el hueco y quita 5 mm por cada lado que toque pared: así entra sin forzar.</p>
+      </fieldset>
+
+      <fieldset data-no="piezas">
+        <legend><span>3</span>Por dentro</legend>
+        <div class="fila2">
+          <label>Divisiones verticales<select name="divisiones"><option value="0">Ninguna</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+          <label data-no="cajonera">Baldas por hueco<select name="baldas"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+          <label data-solo="armario">Puertas<select name="puertas"><option value="auto">Según el ancho</option><option value="0">Sin puertas</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+          <label data-solo="cajonera">Cajones<select name="cajones"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset data-solo="piezas" hidden>
+        <legend><span>2</span>Tu lista de piezas</legend>
+        <p class="ayuda">Largo = sentido de la veta. Marca los cantos: L1 y L2 son los largos; A1 y A2, los cortos.</p>
+        <div class="lista-scroll"><table id="lista"><thead><tr><th>Pieza</th><th>Cant.</th><th>Largo</th><th>Ancho</th><th>Cantos</th><th><span class="sr">Quitar</span></th></tr></thead><tbody></tbody></table></div>
+        <button type="button" id="anadir" class="boton claro peq">Añadir pieza</button>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>4</span>Tablero</legend>
+        <div class="materiales">
+          <label><input type="radio" name="material" value="mel-blanco-19" checked><i style="background:#F3F1EC"></i><span>Melamina blanca<small>19 mm</small></span></label>
+          <label><input type="radio" name="material" value="mel-blanco-16"><i style="background:#F3F1EC"></i><span>Melamina blanca<small>16 mm</small></span></label>
+          <label><input type="radio" name="material" value="mel-roble-19"><i style="background:#C9A47A"></i><span>Melamina roble<small>19 mm · con veta</small></span></label>
+          <label><input type="radio" name="material" value="mel-grafito-19"><i style="background:#5A5856"></i><span>Melamina grafito<small>19 mm</small></span></label>
+          <label><input type="radio" name="material" value="ply-abedul-18"><i style="background:#E6D1A8 url(../img/abedul-700.webp) center/300%"></i><span>Contrachapado abedul<small>18 mm · canto visto</small></span></label>
+          <label><input type="radio" name="material" value="dm-19"><i style="background:#B79A76"></i><span>DM para lacar<small>19 mm</small></span></label>
+          <label><input type="radio" name="material" value="pino-18"><i style="background:#E5C38D"></i><span>Pino alistonado<small>18 mm</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>5</span>Cantos</legend>
+        <div class="fila2">
+          <label>Tipo de canto<select name="canto"><option value="pvc-04">PVC 0,4 mm</option><option value="pvc-1" selected>PVC 1 mm</option><option value="pvc-2">PVC 2 mm</option><option value="chapa">Chapa natural</option><option value="no">Sin canto</option></select></label>
+          <label class="check" data-no="piezas"><input type="checkbox" name="cantoTodos"> Cantear también los cantos que no se ven</label>
+        </div>
+      </fieldset>
+
+      <fieldset data-no="piezas">
+        <legend><span>6</span>Trasera y base</legend>
+        <div class="fila2">
+          <label>Trasera<select name="trasera"><option value="dm3">DM 3 mm encastrada</option><option value="no">Sin trasera</option></select></label>
+          <label>Base<select name="base"><option value="zocalo">Zócalo de 70 mm</option><option value="patas">Patas regulables</option><option value="nada">Directo al suelo</option></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>7</span>Entrega</legend>
+        <div class="fila2">
+          <label>¿Cómo lo quieres?<select name="montaje"><option value="kit">Piezas listas para montar</option><option value="montado" data-no="piezas">Montado en el taller</option></select></label>
+          <label>Entrega<select name="entrega"><option value="recoger">Lo recojo en Pozoblanco</option><option value="pedroches">Reparto en Los Pedroches</option><option value="cordoba">Reparto en Córdoba capital</option></select></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="lienzo">
+      <div class="caras" role="tablist" aria-label="Vistas">
+        <button role="tab" id="tab-ti" aria-controls="cara-ti" aria-selected="true">Para ti · precio</button>
+        <button role="tab" id="tab-taller" aria-controls="cara-taller" aria-selected="false">Para el taller · despiece</button>
+      </div>
+
+      <div id="cara-ti" role="tabpanel" aria-labelledby="tab-ti" class="cara">
+        <div class="tablero grande hoja-dibujo">
+          <svg id="dibujo" role="img" aria-label="Dibujo del mueble en perspectiva con sus cotas"></svg>
+          <p id="sin-dibujo" class="sin-dibujo" hidden>Con tu lista de piezas no dibujamos un mueble: mira en «Para el taller» cómo salen de los tableros.</p>
+          <label id="verFrentes" class="ver-frentes"><input type="checkbox" id="sinFrentes"> Ver sin puertas ni frentes</label>
+        </div>
+        <ul id="avisos" class="avisos" hidden></ul>
+        <div id="caja-precio" class="caja-precio">
+          <div>
+            <p class="js-titulo titulo-pre"></p>
+            <p id="resumen-mat" class="sub-pre"></p>
+            <p class="total"><span class="js-total num"></span> <small>IVA incluido</small></p>
+            <p id="base" class="sub-pre num"></p>
+          </div>
+          <table class="desglose"><caption class="sr">Desglose del precio</caption><tbody id="desglose"></tbody></table>
+          <p class="nota-tarifa"><strong>Tarifa de ejemplo.</strong> En esta propuesta los precios son orientativos; los reales los pone Jurado Olmo. Te confirmamos precio y plazo al recibir el diseño.</p>
+          <div class="acciones">
+            <button type="button" id="pedir" class="boton vino">Pedir presupuesto en firme <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <button type="button" id="copiar" class="boton claro">Copiar enlace del diseño</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cara-taller" role="tabpanel" aria-labelledby="tab-taller" class="cara" hidden>
+        <div class="taller-cab">
+          <p><strong id="t-piezas"></strong> piezas · <strong id="t-canto"></strong> de canto · <strong id="t-tableros"></strong> tableros</p>
+          <div class="acciones">
+            <button type="button" id="csv" class="boton vino"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg> Descargar CSV para la seccionadora</button>
+            <button type="button" id="imprimir" class="boton claro">Imprimir hoja de despiece</button>
+          </div>
+        </div>
+        <div class="despiece-scroll">
+          <table id="despiece" class="despiece">
+            <caption class="sr">Despiece</caption>
+            <thead><tr><th>Ref.</th><th>Pieza</th><th>Cant.</th><th>Largo</th><th>Ancho</th><th>Esp.</th><th>Material</th><th>Cantos</th><th>Mecanizado CNC</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <h3 class="sub-taller">Así salen de los tableros</h3>
+        <p class="ayuda">Tablero de 2.440 × 1.220, saneado de 10 mm y 4 mm de disco. Con veta, las piezas no se giran.</p>
+        <div id="tableros" class="tableros"></div>
+        <h3 class="sub-taller">Etiquetas de pieza</h3>
+        <p class="ayuda">Cada pieza sale del taller con la suya: sabes qué es cada tabla y dónde va el canto.</p>
+        <div id="etiquetas" class="etiquetas"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="barra-precio" class="barra-precio" aria-hidden="true"><span class="js-titulo"></span><strong class="js-total num"></strong><a href="#caja-precio" tabindex="-1">Ver</a></div>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>Jurado Olmo</h3><p>Almacén de maderas y taller desde 1972.<br>Ctra. de Añora, km 1,6 · 14400 Pozoblanco (Córdoba)</p></div>
+      <div><h3>Pide</h3><p><a href="tel:+34957770645">957 77 06 45</a><br><a href="mailto:maderas@juradoolmo.es">maderas@juradoolmo.es</a></p></div>
+      <div><h3>Tienda Bricofactory</h3><p>Av. Villanueva de Córdoba, 71 · Pozoblanco</p></div>
+    </div>
+    <small>Francisco Jurado Olmo, S.L. · CIF B14317010 · Propuesta de web, no publicada.</small>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <path d="M14.8 14.8 20 20" /></symbol><symbol id="i-drill" viewBox="0 0 24 24"><path d="M10 18a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H5a3 3 0 0 1-3-3 1 1 0 0 1 1-1z" /> <path d="M13 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1l-.81 3.242a1 1 0 0 1-.97.758H8" /> <path d="M14 4h3a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-3" /> <path d="M18 6h4" /> <path d="m5 10-2 8" /> <path d="m7 18 2-8" /></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></symbol><symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-euro" viewBox="0 0 24 24"><path d="M4 10h12" /> <path d="M4 14h9" /> <path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2" /></symbol></svg>
+<script src="../js/motor.js" defer></script>
+<script src="../js/dibujo.js" defer></script>
+<script src="../js/disena.js" defer></script>
+</body>
+</html>
