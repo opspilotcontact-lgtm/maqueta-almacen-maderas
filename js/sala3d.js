@@ -141,7 +141,7 @@ function iniciar() {
     m.position.set(x, y, z); if (o.rx) m.rotation.x = o.rx; if (o.rz) m.rotation.z = o.rz;
     m.castShadow = true; m.receiveShadow = true; padre.add(m); return m;
   }
-  const A = 2.7, X0 = -3, X1 = 3, Z0 = -2.5, Z1 = 2.5;
+  const A = 3.35, X0 = -3, X1 = 3, Z0 = -2.5, Z1 = 2.5;
 
   // la estancia: losa, paredes cortadas como maqueta
   caja(base, 6.24, 0.22, 5.24, M(0x3A2A26, { roughness: 0.9 }), 0, -0.22, 0, { sombra: false });
@@ -194,10 +194,10 @@ function iniciar() {
 
   // armario de puertas correderas
   const gA = grupo('armarios');
-  caja(gA, 1.95, 2.4, 0.6, mBlanco, 1.975, 0.03, Z0 + 0.3);
+  caja(gA, 1.95, 2.28, 0.6, mBlanco, 1.975, 0.03, Z0 + 0.3);
   const mNog = TEX(texNogal, { roughness: 0.5 });
-  caja(gA, 0.99, 2.33, 0.022, mNog, 1.49, 0.065, Z0 + 0.615);
-  caja(gA, 0.99, 2.33, 0.022, mNog, 2.46, 0.065, Z0 + 0.64);
+  caja(gA, 0.99, 2.21, 0.022, mNog, 1.49, 0.065, Z0 + 0.615);
+  caja(gA, 0.99, 2.21, 0.022, mNog, 2.46, 0.065, Z0 + 0.64);
   caja(gA, 0.014, 0.55, 0.014, mMetal, 1.93, 0.95, Z0 + 0.635);
   caja(gA, 0.014, 0.55, 0.014, mMetal, 2.02, 0.95, Z0 + 0.66);
 
@@ -213,7 +213,7 @@ function iniciar() {
 
   // cubierta: un trozo de panel sándwich sobre la esquina, cortado para ver sus capas
   const gT = grupo('cubiertas');
-  const tw = 2.1, td = 1.75, tx = X0 - 0.12 + tw / 2, tz = Z0 - 0.12 + td / 2;
+  const tw = 1.0, td = 3.0, tx = X0 - 0.12 + tw / 2, tz = Z0 - 0.12 + td / 2;
   caja(gT, tw, 0.025, td, TEX(texPino), tx, A, tz);
   caja(gT, tw, 0.11, td, M(0x9ED6C9, { roughness: 0.9 }), tx, A + 0.025, tz);
   caja(gT, tw, 0.022, td, TEX(texOSB), tx, A + 0.135, tz);
@@ -285,8 +285,8 @@ function iniciar() {
   });
 
   // ---------- cámara, giro y foco
-  let az = 0.8, azObj = 0.8, pol = 1.0, radio = 16;
-  const AZ = [0.35, 1.3];
+  let az = 0.45, azObj = 0.45, azBase = 0.45, pol = 1.2, radio = 9;
+  let AZ = [0.2, 0.95];
   function colocarCamara() {
     camera.position.set(objetivo.x + radio * Math.sin(pol) * Math.sin(az), objetivo.y + radio * Math.cos(pol), objetivo.z + radio * Math.sin(pol) * Math.cos(az));
     camera.lookAt(objetivo);
@@ -294,8 +294,62 @@ function iniciar() {
   function medir() {
     const w = host.clientWidth, h = host.clientHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    radio = Math.min(24, 17.5 * 1.16 / (w / h));
+    const asp = w / h, ancho = asp >= 1.15 && w >= 760;
+    if (ancho) {
+      // la casa es el fondo: encuadre frontal, la pared del fondo hace de rótulo
+      azBase = 0.45; pol = 1.22; AZ = [0.2, 0.9];
+      objetivo.set(0.3, 1.55, -0.2);
+      const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      radio = Math.max(10, 5.5 / (tanH * asp));
+    } else {
+      azBase = 0.8; pol = 1.0; AZ = [0.35, 1.3];
+      objetivo.set(0, 1.0, 0);
+      radio = Math.min(26, 19 * 1.16 / asp);
+    }
+    if (abajo === null) { azObj = azBase; }
+    muro(ancho);
     camera.updateProjectionMatrix(); pedir();
+  }
+
+  // ---------- el H1 pintado en la pared del fondo, como el rótulo de la nave.
+  // Es una textura de la pared: le da la luz de la sala y los muebles la tapan como a un rótulo de verdad.
+  // El <h1> real sigue en el HTML (Google, lectores de pantalla); solo se oculta a la vista mientras está pintado.
+  const h1 = host.querySelector('.h1-muro');
+  let cartel = null, enMuro = false;
+  function pintarCartel(cv) {
+    const g = cv.getContext('2d'), W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    const l1 = h1.childNodes[0].textContent.trim(), l2 = h1.querySelector('span').textContent.trim();
+    try { g.fontStretch = 'condensed'; } catch (e) {}
+    g.textBaseline = 'alphabetic';
+    let t = 250; g.font = `800 ${t}px "Roboto Flex", sans-serif`;
+    const ancho = Math.max(g.measureText(l1).width, g.measureText(l2).width * 0.78);
+    t = Math.floor(t * (W * 0.98) / ancho); g.font = `800 ${t}px "Roboto Flex", sans-serif`;
+    g.fillStyle = '#21171A'; g.fillText(l1, 4, t * 0.86);
+    g.font = `700 ${Math.round(t * 0.78)}px "Roboto Flex", sans-serif`;
+    g.fillStyle = '#8e3336'; g.fillText(l2, 6, t * 0.86 + t * 0.82);
+  }
+  function muro(on) {
+    if (!h1 || on === enMuro) return;
+    enMuro = on;
+    if (on && !cartel) {
+      const cv = document.createElement('canvas'); cv.width = 2048; cv.height = 470;
+      pintarCartel(cv);
+      const tex = new THREE.CanvasTexture(cv);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      const anchoM = 5.5, altoM = anchoM * cv.height / cv.width;
+      cartel = new THREE.Mesh(new THREE.PlaneGeometry(anchoM, altoM),
+        new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.92, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+      cartel.position.set(0.05, A - 0.12 - altoM / 2, Z0 + 0.01);
+      cartel.renderOrder = 1;
+      scene.add(cartel);
+      // repintar cuando llegue la letra de la marca
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('800 200px "Roboto Flex"').then(() => { pintarCartel(cv); tex.needsUpdate = true; pedir(); });
+      }
+    }
+    if (cartel) cartel.visible = on;
+    h1.classList.toggle('en-muro', on);
   }
 
   const rotulo = host.querySelector('.sala-rotulo');
@@ -366,7 +420,7 @@ function iniciar() {
     pendiente = false;
     let sigue = false;
     // vaivén suave mientras nadie toca
-    if (!reducir && abajo === null && t - quieto > 2500) { azObj = 0.8 + Math.sin((t - t0) / 4200) * 0.09; sigue = true; }
+    if (!reducir && abajo === null && t - quieto > 2500) { azObj = azBase + Math.sin((t - t0) / 4200) * 0.07; sigue = true; }
     az += (azObj - az) * 0.12; if (Math.abs(azObj - az) > 0.0005) sigue = true;
     colocarCamara();
     orden.forEach((cat, i) => {

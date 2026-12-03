@@ -445,3 +445,33 @@ html:not([data-fondo]) .portada .sala-indice a:hover,html:not([data-fondo]) .por
 html:not([data-fondo]) .portada .sala-ayuda{color:#6f625c}
 .sala3d::before{content:"";position:absolute;left:12%;right:8%;bottom:6%;height:22%;background:radial-gradient(closest-side,#3e14183d,#0000);pointer-events:none}
 html[data-fondo] .sala3d::before{background:radial-gradient(closest-side,#00000038,#0000)}
+
+/* ===== v7 · la casa es la cabecera y el H1 está pintado en su pared ===== */
+.portada.hero3d{position:relative;padding:0;background:#EFE8DD;color:var(--tinta);overflow:hidden}
+.hero3d .sala3d{position:relative;aspect-ratio:auto;height:clamp(560px,86vh,880px);min-height:0}
+.hero3d .sala3d::before{display:none}
+.hero3d .sala3d canvas{position:absolute;inset:0}
+/* fuera del muro (móvil o sin 3D): el H1 encima de la escena, arriba */
+.h1-muro{position:absolute;z-index:2;top:clamp(1.25rem,4vw,2.5rem);left:clamp(1rem,4vw,2.5rem);right:clamp(1rem,4vw,2.5rem);margin:0;color:var(--tinta);font-size:clamp(2.4rem,9vw,4rem);max-width:12ch;pointer-events:none}
+.h1-muro span{display:block}
+/* en el muro: letra de rótulo de nave, negra sobre la pared, con la luz de la habitación */
+.h1-muro.en-muro{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.hero3d .sala-ayuda{z-index:3;right:clamp(1rem,4vw,2.5rem);bottom:auto;top:1rem;color:#6f625c}
+/* pie de la cabecera: la entradilla y los botones sobre el suelo, con el papel subiendo */
+.portada-pie{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;padding-bottom:clamp(1.25rem,3vw,2.25rem);pointer-events:none}
+.portada-pie>*{pointer-events:auto}
+.hero3d::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;z-index:2;background:linear-gradient(#EFE8DD00,#EFE8DDdd 55%,#EFE8DD);pointer-events:none}
+.portada-pie .entradilla{margin:0;max-width:44ch;color:#2E2224;font-size:clamp(1.05rem,1.4vw,1.22rem)}
+.portada-pie .portada-botones{margin:0}
+.portada-pie .boton.claro{color:var(--vino-osc);background:#EFE8DDcc}
+/* las familias, en una tira bajo la cabecera */
+.familias-tira{background:#E6DDCF;border-top:1px solid #1e141614;padding:.9rem 0}
+.familias-tira .sala-indice{margin:0;max-width:none;color:#5a4a44}
+.familias-tira .sala-indice a{color:var(--vino-osc);text-decoration-color:#8e333666}
+.familias-tira .sala-indice a:hover,.familias-tira .sala-indice a:focus-visible,.familias-tira .sala-indice a.activa{color:var(--tinta)}
+@media (max-width:760px){
+  .hero3d .sala3d{height:clamp(560px,100svh,760px)}
+  .hero3d::after{height:48%}
+  .portada-pie{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:760px){.hero3d .sala-ayuda{display:none}}

@@ -24,7 +24,7 @@
 ]}
 ]}
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
 <div class="franja">Propuesta de web en revisión · la web oficial sigue en <a href="https://juradoolmo.com/">juradoolmo.com</a></div>
@@ -44,25 +44,21 @@
 
 <main>
 <!-- 1 · La estancia: cada pieza es una familia del almacén -->
-<section class="portada campo-vino panel">
-  <div class="wrap portada-grid">
-    <div class="portada-texto">
-      <h1>Almacén de maderas y taller en Pozoblanco</h1>
-      <p class="entradilla">Desde 1972 vendemos tablero, puertas, suelos, cocinas y herraje a carpinteros, constructores y a quien está arreglando su casa. Lo que no tenemos en la nave lo pedimos a fábrica, y lo que te llevas te lo cortamos y canteamos aquí mismo.</p>
-      <div class="portada-botones">
-        <a class="boton amarillo" href="productos/">Ver productos</a>
-        <a class="boton claro" href="tel:+34957770645">Llamar al 957 77 06 45</a>
-      </div>
-    </div>
-    <div class="sala">
-      <div class="sala3d">
-        <div class="sala-rotulo" hidden></div>
-        <p class="sala-ayuda" aria-hidden="true">Toca una pieza para entrar · arrastra para girar</p>
-      </div>
-      <nav aria-label="Familias del almacén"><p class="sala-indice">Entra por <a href="productos/#suelos" data-cat="suelos" data-nombre="Suelos y tarimas">Suelos</a>, <a href="productos/#puertas" data-cat="puertas" data-nombre="Puertas de paso">puertas</a>, <a href="productos/#herrajes" data-cat="herrajes" data-nombre="Herrajes y manivelas">herrajes</a>, <a href="productos/#molduras" data-cat="molduras" data-nombre="Molduras y rodapiés">molduras</a>, <a href="productos/#cocinas" data-cat="cocinas" data-nombre="Cocinas y electrodomésticos">cocinas</a>, <a href="productos/#armarios" data-cat="armarios" data-nombre="Armarios">armarios</a>, <a href="productos/#tableros" data-cat="tableros" data-nombre="Tableros">tableros</a>, <a href="productos/#cubiertas" data-cat="cubiertas" data-nombre="Cubiertas, paredes y techos">cubiertas</a>, <a href="productos/#ferreteria" data-cat="ferreteria" data-nombre="Ferretería y tornillería">ferretería</a>, <a href="productos/#barnices" data-cat="barnices" data-nombre="Colas, barnices y químicos">barnices</a>, <a href="productos/#herramientas" data-cat="herramientas" data-nombre="Herramientas">herramientas</a>, <a href="productos/#maquinaria" data-cat="maquinaria" data-nombre="Maquinaria">maquinaria</a> y <a href="productos/#decoracion" data-cat="decoracion" data-nombre="Decoración">decoración</a>.</p></nav>
+<section class="portada hero3d">
+  <div class="sala3d">
+    <h1 class="h1-muro">Almacén de maderas <span>y taller en Pozoblanco</span></h1>
+    <div class="sala-rotulo" hidden></div>
+    <p class="sala-ayuda" aria-hidden="true">Toca una pieza para entrar · arrastra para girar</p>
+  </div>
+  <div class="wrap portada-pie">
+    <p class="entradilla">Desde 1972 vendemos tablero, puertas, suelos, cocinas y herraje a carpinteros, constructores y a quien está arreglando su casa. Lo que no tenemos en la nave lo pedimos a fábrica, y lo que te llevas te lo cortamos y canteamos aquí mismo.</p>
+    <div class="portada-botones">
+      <a class="boton vino" href="productos/">Ver productos</a>
+      <a class="boton claro" href="tel:+34957770645">Llamar al 957 77 06 45</a>
     </div>
   </div>
 </section>
+<div class="familias-tira"><div class="wrap"><nav aria-label="Familias del almacén"><p class="sala-indice">Entra por <a href="productos/#suelos" data-cat="suelos" data-nombre="Suelos y tarimas">Suelos</a>, <a href="productos/#puertas" data-cat="puertas" data-nombre="Puertas de paso">puertas</a>, <a href="productos/#herrajes" data-cat="herrajes" data-nombre="Herrajes y manivelas">herrajes</a>, <a href="productos/#molduras" data-cat="molduras" data-nombre="Molduras y rodapiés">molduras</a>, <a href="productos/#cocinas" data-cat="cocinas" data-nombre="Cocinas y electrodomésticos">cocinas</a>, <a href="productos/#armarios" data-cat="armarios" data-nombre="Armarios">armarios</a>, <a href="productos/#tableros" data-cat="tableros" data-nombre="Tableros">tableros</a>, <a href="productos/#cubiertas" data-cat="cubiertas" data-nombre="Cubiertas, paredes y techos">cubiertas</a>, <a href="productos/#ferreteria" data-cat="ferreteria" data-nombre="Ferretería y tornillería">ferretería</a>, <a href="productos/#barnices" data-cat="barnices" data-nombre="Colas, barnices y químicos">barnices</a>, <a href="productos/#herramientas" data-cat="herramientas" data-nombre="Herramientas">herramientas</a>, <a href="productos/#maquinaria" data-cat="maquinaria" data-nombre="Maquinaria">maquinaria</a> y <a href="productos/#decoracion" data-cat="decoracion" data-nombre="Decoración">decoración</a>.</p></nav></div></div>
 
 <!-- 2 · La nave de verdad -->
 <section class="nave-foto campo-tinta" aria-labelledby="nave-tit">
