@@ -61,3 +61,28 @@
   document.getElementById('mini').addEventListener('input', pintar);
   pintar();
 })();
+
+/* selector de tableros: pestañas accesibles (flechas, Inicio, Fin) */
+(function () {
+  const lista = document.querySelector('.pila-cantos');
+  if (!lista) return;
+  const tabs = [...lista.querySelectorAll('[role=tab]')];
+  function elegir(t, foco) {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (foco) t.focus();
+  }
+  elegir(tabs[0]);
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => elegir(t));
+    t.addEventListener('keydown', (e) => {
+      const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (k) { e.preventDefault(); elegir(tabs[(i + k + tabs.length) % tabs.length], true); }
+      if (e.key === 'Home') { e.preventDefault(); elegir(tabs[0], true); }
+      if (e.key === 'End') { e.preventDefault(); elegir(tabs[tabs.length - 1], true); }
+    });
+  });
+})();

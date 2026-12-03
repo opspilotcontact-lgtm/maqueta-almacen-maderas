@@ -326,3 +326,109 @@
   .sala3d{aspect-ratio:1/.95}
   .sala-indice{padding:0 clamp(1rem,4vw,2.5rem)}
 }
+
+/* ===== v5 · sin tics: menos módulos, más objetos del almacén ===== */
+/* fuera las etiquetas en versales con raya sobre cada título */
+.antetitulo{text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:600;opacity:.8}
+.antetitulo::before{display:none}
+
+/* portada: el índice de familias es una frase con enlaces */
+.portada{padding-bottom:clamp(2.5rem,5vw,4rem)}
+.portada-botones .boton{gap:0}
+.sala-indice{display:block;margin:.4rem 0 0;max-width:46rem;font-size:.98rem;line-height:1.75;color:#F1DED8}
+.sala-indice a{display:inline;padding:0;border:0;color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:#ffffff55;text-underline-offset:4px;text-decoration-thickness:2px;transition:background-color .15s,color .15s,text-decoration-color .15s}
+.sala-indice a:hover,.sala-indice a:focus-visible,.sala-indice a.activa{background:var(--amarillo);color:var(--tinta);text-decoration-color:transparent;box-shadow:0 0 0 3px var(--amarillo)}
+.nave-texto p{color:#D9CFC4;max-width:34ch}
+
+/* la etiqueta amarilla del almacén: reseñas colgadas de la foto */
+.etiqueta-r{position:absolute;right:-.75rem;bottom:-1.75rem;max-width:21rem;margin:0;padding:.9rem 1rem .85rem;background:var(--amarillo);color:var(--tinta);box-shadow:0 12px 26px -10px #0007;transform:rotate(-1.5deg)}
+.etiqueta-r::before{content:"";position:absolute;left:1.1rem;top:-.55rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--tinta);box-shadow:0 0 0 3px var(--amarillo)}
+.etiqueta-r p{margin:0 0 .4rem;font-weight:600;font-size:.98rem;line-height:1.35}
+.etiqueta-r cite{font-style:normal;font-size:.8rem;font-weight:700;color:var(--vino-osc)}
+.etiqueta-r.en-linea{position:relative;right:auto;bottom:auto;display:block;margin-top:2.2rem;max-width:30rem}
+
+/* dos sitios: fotos grandes y desiguales, texto sin caja */
+.lugares-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start;margin-top:2rem}
+.lugar{display:flex;flex-direction:column;align-items:flex-start}
+.lugar-foto{position:relative;margin:0 0 1.75rem;width:100%}
+.lugar-foto img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.l-nave .lugar-foto img{aspect-ratio:4/3;object-position:50% 35%}
+.l-tienda{margin-top:clamp(0rem,8vw,7rem)}
+.lugar h3{font-size:clamp(1.8rem,3vw,2.6rem)}
+.lugar p{max-width:56ch}
+.lugar .boton{margin-top:.75rem}
+@media (max-width:860px){.lugares-grid{grid-template-columns:1fr}.l-tienda{margin-top:1.5rem}.etiqueta-r{right:.5rem}}
+
+/* tableros: la pila vista de canto es el índice */
+.tableros-sel .entradilla{max-width:52ch}
+.selector{display:grid;grid-template-columns:minmax(15rem,.8fr) 1.4fr;gap:clamp(1.5rem,4vw,3.5rem);margin-top:2.25rem;align-items:start}
+.pila-cantos{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.pila-cantos button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.75rem;cursor:pointer;padding:0 .2rem 0 0;transition:transform .3s var(--curva)}
+.pila-cantos .canto{display:block;height:26px;box-shadow:0 2px 0 #00000026,inset 0 1px 0 #ffffff66;transition:height .3s var(--curva)}
+.pila-cantos .nom{font-weight:700;font-stretch:75%;font-size:1.02rem;min-width:9.5rem;padding:.3rem .55rem;border-left:4px solid transparent;transition:background-color .2s}
+.pila-cantos button:hover{transform:translateX(6px)}
+.pila-cantos button:focus-visible{outline:3px solid var(--vino);outline-offset:2px}
+.pila-cantos button[aria-selected=true]{transform:translateX(18px)}
+.pila-cantos button[aria-selected=true] .canto{height:38px}
+.pila-cantos button[aria-selected=true] .nom{background:var(--amarillo);border-left-color:var(--tinta)}
+.c-mel{background:linear-gradient(#F4F1EA 0 5px,#C9A57A 5px calc(100% - 5px),#F4F1EA calc(100% - 5px))}
+.c-aglo{background:radial-gradient(circle,#8C6B45 0 1px,#0000 1.5px) 0 0/5px 4px,radial-gradient(circle,#E8D2AE 0 1px,#0000 1.5px) 2px 2px/6px 5px,#C9A57A}
+.c-hidro{background:radial-gradient(circle,#6E8460 0 1px,#0000 1.5px) 0 0/5px 4px,radial-gradient(circle,#C8D6B6 0 1px,#0000 1.5px) 2px 2px/6px 5px,#9DB08A}
+.c-super{background:linear-gradient(#D9A06E 0 4px,#0000 4px calc(100% - 4px),#D9A06E calc(100% - 4px)),radial-gradient(circle,#8C6B45 0 1px,#0000 1.5px) 0 0/5px 4px,#D4B086}
+.c-mdf{background:#A8794C}
+.c-mdfh{background:#7E9A6C}
+.c-contra{background:repeating-linear-gradient(#E8D5B0 0 4px,#AD9061 4px 6px)}
+.c-alist{background:repeating-linear-gradient(90deg,#E2C08E 0 46px,#C79D63 46px 48px,#EBCB9B 48px 98px,#B98E55 98px 100px)}
+.c-enco{background:linear-gradient(#F2C400 0 5px,#D9B378 5px 8px,#C79D63 8px calc(100% - 8px),#D9B378 calc(100% - 8px) calc(100% - 5px),#F2C400 calc(100% - 5px))}
+.c-thermo{background:linear-gradient(#C8A46E 0 5px,#9ED6C9 5px calc(100% - 6px),#E2C08E calc(100% - 6px))}
+.panel-tab{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1.25rem,3vw,2.5rem);align-items:center;background:#FFFDF8;box-shadow:0 1px 2px #0002;padding:clamp(1rem,2vw,1.5rem)}
+.panel-tab[hidden]{display:none}
+.panel-tab img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#fff}
+.panel-tab h3{font-size:clamp(1.8rem,3vw,2.6rem)}
+.panel-tab p{margin:0 0 .8rem}
+.panel-tab .para{font-size:.95rem;color:var(--gris)}
+.panel-tab .para b{color:var(--tinta);margin-right:.3rem}
+.js .panel-tab:not([hidden]){animation:entra-p .45s var(--curva)}
+@keyframes entra-p{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:900px){.selector{grid-template-columns:1fr}.panel-tab{grid-template-columns:1fr}.pila-cantos button[aria-selected=true]{transform:translateX(8px)}}
+.tableros-sel .catalogo-pie{display:block;max-width:60rem;line-height:1.7;color:var(--tinta)}
+.tableros-sel .catalogo-pie a:not(.boton){color:var(--vino);font-weight:700}
+.tableros-sel .catalogo-pie .boton{margin-left:.5rem;vertical-align:middle}
+
+/* taller: una orden de trabajo de verdad y el configurador al lado */
+.taller-v5 .entradilla{color:#D9CFC4;max-width:52ch}
+.taller-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,5vw,4rem);margin-top:2.5rem;align-items:start}
+.orden{background:#F7F2EA;color:var(--tinta);padding:clamp(1rem,2.5vw,1.75rem);box-shadow:0 20px 40px -22px #000}
+.orden table{width:100%;border-collapse:collapse;font-size:.95rem}
+.orden caption{text-align:left;font-weight:800;font-stretch:55%;font-size:1.6rem;padding-bottom:.75rem;border-bottom:3px solid var(--tinta);margin-bottom:.25rem}
+.orden th,.orden td{text-align:left;vertical-align:top;padding:.75rem .6rem .75rem 0;border-bottom:1px solid #1e141626}
+.orden thead th{font-size:.8rem;font-weight:700;color:var(--gris);padding-top:.5rem}
+.orden tbody th{font-weight:800;font-stretch:70%;font-size:1.1rem;white-space:nowrap}
+.orden td:last-child{font-weight:600}
+.orden .enlace{margin-top:1rem}
+.mini h3{color:#fff;font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.mini>p{color:#D9CFC4}
+.mini .mini-form{margin-top:1rem}
+.mini .mini-lienzo{margin-top:1.5rem}
+@media (max-width:960px){.taller-grid{grid-template-columns:1fr}.orden{overflow-x:auto}}
+
+/* maquinaria de ocasión: tira de fotos a sangre */
+.ocasion{padding-bottom:0}
+.ocasion-cab{display:grid;grid-template-columns:auto 1fr auto;gap:1rem 3rem;align-items:end}
+.ocasion-cab h2{margin:0}
+.ocasion-cab p{margin:0;max-width:56ch;color:var(--gris)}
+.tira-ocasion{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.tira-ocasion li{position:relative;overflow:hidden}
+.tira-ocasion img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .8s var(--curva)}
+.tira-ocasion li:hover img{transform:scale(1.04)}
+.tira-ocasion span{position:absolute;left:1rem;bottom:1rem;background:var(--amarillo);color:var(--tinta);font-weight:700;padding:.4rem .6rem}
+@media (max-width:860px){.ocasion-cab{grid-template-columns:1fr}.tira-ocasion{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory}.tira-ocasion li{scroll-snap-align:start}}
+
+/* sitios sin etiquetas flotantes */
+.sitio .dir{font-weight:700;font-size:1.15rem;margin:-.3rem 0 .6rem}
+.sitio h3{margin-bottom:.4rem}
+.pila-cantos button{grid-template-columns:minmax(0,1fr) 12.5rem}
+.pila-cantos .nom{min-width:0}
+.pila-cantos .nom{white-space:nowrap}
+.l-tienda .lugar-foto{margin-bottom:3.5rem}
+@media (max-width:860px){.lugar-foto .etiqueta-r{position:relative;right:auto;bottom:auto;margin:-1.25rem .75rem 0 auto;width:fit-content}}
