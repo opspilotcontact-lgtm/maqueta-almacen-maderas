@@ -475,3 +475,202 @@ html[data-fondo] .sala3d::before{background:radial-gradient(closest-side,#000000
   .portada-pie{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:760px){.hero3d .sala-ayuda{display:none}}
+
+/* ===== v8 · dentro de la sala, a pantalla completa ===== */
+.hero3d .sala3d{height:calc(100svh - var(--alto-cab,6.6rem));min-height:520px;max-height:none}
+.hero3d::after{height:30%;background:linear-gradient(#EFE8DD00,#EFE8DDcc 60%,#EFE8DDf2)}
+.hero3d .sala-ayuda{top:auto;bottom:clamp(6.5rem,13vh,8rem);right:clamp(1rem,4vw,2.5rem);background:#1e1416b3;color:#fff;padding:.3rem .55rem;font-size:.75rem}
+@media (max-width:760px){
+  .hero3d .sala3d{height:calc(100svh - var(--alto-cab,5.5rem))}
+  .hero3d::after{height:52%}
+  .h1-muro{text-shadow:0 1px 0 #EFE8DD,0 0 18px #EFE8DD}
+  .hero3d .sala3d::after{content:"";position:absolute;inset:0 0 auto;height:45%;background:linear-gradient(#EFE8DDe6,#EFE8DD00);z-index:1;pointer-events:none}
+}
+.hero3d::after{height:42%;background:linear-gradient(#EFE8DD00,#EFE8DDd9 45%,#EFE8DD 80%)}
+/* v8b · ayuda legible por encima del degradado; en móvil, velos largos sin corte y entradilla sobre fondo de papel */
+.hero3d .sala-ayuda{z-index:3}
+@media (max-width:760px){
+  .hero3d .sala3d::after{height:58%;background:linear-gradient(#EFE8DDf0,#EFE8DDcc 40%,#EFE8DD66 72%,#EFE8DD00)}
+  .hero3d::after{height:62%;background:linear-gradient(#EFE8DD00,#EFE8DDe0 30%,#EFE8DD 55%)}
+}
+/* v8c · la ayuda no hereda el marrón de la portada clara; en móvil la sala va limpia y el texto debajo */
+html .portada.hero3d .sala-ayuda{color:#fff}
+@media (max-width:760px){
+  .hero3d .sala3d{height:min(70svh,600px);min-height:440px}
+  .hero3d .sala3d::after{height:48%;background:linear-gradient(#EFE8DDf0,#EFE8DDb3 38%,#EFE8DD00)}
+  .hero3d::after{display:none}
+  .portada-pie{position:static;padding-top:1.25rem}
+}
+
+/* ===== v9 · etiquetas en la sala + carrusel de familias ===== */
+.sala-etiquetas{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.sala-etiqueta{position:absolute;left:0;top:0;padding:.28rem .55rem .3rem;font-size:.8rem;font-weight:700;letter-spacing:.01em;line-height:1;color:#fff;background:#1e1416d9;text-decoration:none;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none;will-change:transform;box-shadow:0 4px 14px #0003}
+.sala-etiqueta::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:8px;background:#1e1416d9}
+.sala-etiqueta::before{content:"";display:inline-block;width:.42rem;height:.42rem;margin-right:.4rem;border-radius:50%;background:var(--amarillo);vertical-align:.06rem}
+.sala-etiqueta.ver{opacity:1;pointer-events:auto}
+.sala-etiqueta:hover{background:var(--amarillo);color:var(--tinta)}
+.sala-etiqueta:hover::after{background:var(--amarillo)}
+.sala3d:not(.lista) .sala-etiquetas{display:none}
+
+.familias-carrusel{background:#E6DDCF;border-top:1px solid #1e141614;padding:1.4rem 0 1.6rem}
+.carrusel-cab{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.8rem}
+.carrusel-titulo{margin:0;font-weight:800;font-stretch:75%;font-size:1.35rem;color:var(--tinta)}
+.carrusel-pista{margin:0;font-size:.85rem;color:#6f625c}
+.familias-carrusel .sala-indice{display:flex;gap:.75rem;margin:0;padding:.2rem max(1rem,calc((100vw - 72rem)/2 + 1rem)) .6rem;max-width:none;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(1rem,calc((100vw - 72rem)/2 + 1rem));scrollbar-width:thin;scrollbar-color:#8e333655 transparent}
+.familias-carrusel .sala-indice li{flex:0 0 auto;scroll-snap-align:start}
+.familias-carrusel .sala-indice a{display:grid;width:11.5rem;padding:0;border:0;background:#F6F1E9;color:var(--tinta);text-decoration:none;box-shadow:0 1px 0 #1e141614,0 6px 18px -10px #1e141655;transition:transform .2s,box-shadow .2s}
+.familias-carrusel .ficha-foto{display:block;aspect-ratio:4/3;background:#DDD2C2 center/cover no-repeat;border-bottom:3px solid #C79A68}
+.familias-carrusel .sala-indice b{padding:.6rem .75rem 0;font-weight:800;font-stretch:80%;font-size:1.05rem;line-height:1.15}
+.familias-carrusel .sala-indice small{padding:.15rem .75rem .75rem;font-size:.8rem;color:#6f625c;line-height:1.3}
+.familias-carrusel .sala-indice a:hover,.familias-carrusel .sala-indice a:focus-visible,.familias-carrusel .sala-indice a.activa{background:#fff;color:var(--tinta);box-shadow:0 0 0 3px var(--amarillo),0 10px 24px -10px #1e141677;transform:translateY(-3px)}
+.familias-carrusel .sala-indice a.activa .ficha-foto{border-bottom-color:var(--amarillo)}
+@media (max-width:760px){
+  .familias-carrusel .sala-indice{scroll-snap-type:x mandatory;scroll-padding-inline:1rem;padding-inline:1rem}
+  .familias-carrusel .sala-indice li{scroll-snap-align:center}
+  .familias-carrusel .sala-indice a{width:62vw;max-width:15rem}
+  .carrusel-cab{flex-direction:column;gap:.15rem}
+  .sala-etiqueta{font-size:.74rem;padding:.24rem .45rem .26rem}
+}
+/* v9b · la portada es una rejilla: sala + texto encima (escritorio), carrusel debajo; en móvil el carrusel va pegado a la sala */
+.portada.hero3d{display:grid;grid-template-columns:100%}
+.hero3d .sala3d{grid-area:1/1}
+.hero3d .portada-pie{grid-area:1/1;position:relative;align-self:end;bottom:auto}
+.hero3d::after{grid-area:1/1;position:relative;align-self:end;bottom:auto}
+.hero3d .familias-carrusel{grid-area:2/1}
+@media (max-width:760px){.hero3d .portada-pie{grid-area:3/1}.hero3d .familias-carrusel{padding-top:1rem}}
+/* v9c · carrusel en una fila; el pie del texto vuelve a su columna; degradado más corto */
+.hero3d .familias-carrusel .sala-indice{flex-wrap:nowrap}
+.hero3d .portada-pie{width:100%;max-width:none;padding-inline:max(1rem,calc((100vw - 72rem)/2 + 1rem))}
+.hero3d::after{height:34%;background:linear-gradient(#EFE8DD00,#EFE8DDcc 55%,#EFE8DD 92%)}
+.hero3d{--margen:max(clamp(1rem,4vw,2.5rem),calc((100vw - 78rem)/2 + clamp(1rem,4vw,2.5rem)))}
+.hero3d .portada-pie{padding-inline:var(--margen)}
+.hero3d .familias-carrusel .sala-indice{padding-inline:var(--margen);scroll-padding-inline:var(--margen)}
+.hero3d .carrusel-cab{max-width:none;padding-inline:var(--margen)}
+
+/* ===== v10 · cierre sobre tablero de roble con el medallón grabado a fuego; pie con firma ===== */
+.cierre-madera{background:#C9A274 url(img/pbr/roble-col.webp) center/760px repeat;color:var(--tinta);padding:clamp(5rem,11vw,9rem) 0}
+.cierre-madera::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#f2e2c4cc 0%,#f2e2c499 38%,#f2e2c400 70%),radial-gradient(130% 100% at 30% 45%,#00000000 55%,#2a160b55)}
+.cierre-madera::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,#d9bd8f 0 3px,#b9925e 3px 4px,#e3cba2 4px 7px);opacity:.9}
+.quemado,.quemado-halo{position:absolute;right:-3%;top:50%;width:min(40rem,58vw);aspect-ratio:1;transform:translateY(-50%) rotate(-7deg);pointer-events:none}
+.quemado{background:#2a1207;-webkit-mask:url(img/monograma-grabado.svg) center/contain no-repeat;mask:url(img/monograma-grabado.svg) center/contain no-repeat;mix-blend-mode:multiply;opacity:.78;filter:blur(.5px)}
+.quemado-halo{background:radial-gradient(closest-side,#5a2a1255 0%,#5a2a1222 62%,#5a2a1200 78%);mix-blend-mode:multiply;filter:blur(6px)}
+.cierre-madera .cierre-in{position:relative;z-index:1}
+.cierre-ante{margin:0 0 1rem;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B4426}
+.cierre-madera h2{max-width:11ch;color:#21171A;font-size:clamp(3rem,7.5vw,6.5rem);line-height:.92;text-shadow:0 1px 0 #ffffff55}
+.cierre-madera .entradilla{max-width:36ch;margin:1.2rem 0 1.6rem;color:#3a2a22;font-size:clamp(1.05rem,1.5vw,1.3rem)}
+.cierre-tel{display:inline-flex;align-items:center;gap:.25em;margin:0 0 1.6rem;font-weight:800;font-stretch:75%;font-size:clamp(2.6rem,7vw,5.6rem);line-height:1;color:var(--vino-osc);text-decoration:none;border-bottom:.09em solid var(--amarillo);transition:color .2s}
+.cierre-tel svg{width:.62em;height:.62em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cierre-tel:hover{color:var(--vino)}
+.cierre-madera .boton.claro{color:var(--vino-osc);background:#f6efe4d9}
+@media (max-width:760px){
+  .quemado,.quemado-halo{width:92vw;right:-34%;top:auto;bottom:-14%;transform:rotate(-7deg)}
+  .cierre-madera::before{background:linear-gradient(180deg,#f2e2c4d9 0%,#f2e2c4b3 60%,#f2e2c455 100%)}
+  .cierre-madera .portada-botones{flex-direction:column;align-items:stretch}
+}
+.pie-marca{display:flex;align-items:center;justify-content:space-between;gap:1.5rem 2rem;flex-wrap:wrap;padding-bottom:2.2rem;margin-bottom:2.5rem;border-bottom:1px solid #ffffff1a}
+.pie-marca img{height:clamp(2.6rem,5vw,4.2rem);width:auto}
+.pie-marca p{margin:0;text-align:right;color:#CFC4B8;line-height:1.35}
+.pie-marca b{color:var(--amarillo);font-weight:700}
+@media (max-width:760px){.pie-marca p{text-align:left}}
+
+/* ===== v11 · uniones: la cabecera es el dintel (su sombra vino cae sobre la sala) y la portada cierra con canto de melamina ===== */
+.hero3d .sala3d::before{display:block;content:"";position:absolute;left:0;right:0;top:0;height:clamp(90px,16vh,150px);z-index:1;pointer-events:none;
+  background:linear-gradient(#5F1C22 0%,#5F1C22b3 22%,#5F1C2240 62%,#5F1C2200);mix-blend-mode:multiply}
+/* un solo papel en toda la portada */
+.hero3d,.hero3d .familias-carrusel{background:#EFE8DD}
+.hero3d .familias-carrusel{border-top:0;position:relative;padding-bottom:calc(1.6rem + 14px)}
+/* el corte hacia la nave: canto de tablero de melamina, como cada campo de color */
+.hero3d .familias-carrusel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;pointer-events:none;
+  background:linear-gradient(#F4F1EA 0 3px,#0000 3px 11px,#F4F1EA 11px),radial-gradient(circle,#8C6B45 0 1px,#0000 1.4px) 0 0/5px 4px,radial-gradient(circle,#E8D2AE 0 1px,#0000 1.4px) 2px 2px/6px 5px,#C9A57A;
+  box-shadow:0 6px 14px -4px #0000008c}
+@media (max-width:760px){
+  /* en móvil la portada termina en el pie de texto: el canto va al final de la sección */
+  .hero3d .familias-carrusel{padding-bottom:1.6rem}
+  .hero3d .familias-carrusel::after{display:none}
+  .portada.hero3d{padding-bottom:14px}
+  .portada.hero3d::before{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;z-index:4;pointer-events:none;
+    background:linear-gradient(#F4F1EA 0 3px,#0000 3px 11px,#F4F1EA 11px),radial-gradient(circle,#8C6B45 0 1px,#0000 1.4px) 0 0/5px 4px,radial-gradient(circle,#E8D2AE 0 1px,#0000 1.4px) 2px 2px/6px 5px,#C9A57A}
+  .hero3d .portada-pie{padding-bottom:2rem}
+  /* el suelo se funde en el papel, sin borde duro con el carrusel */
+  .hero3d .sala3d canvas{-webkit-mask-image:linear-gradient(#000 72%,#0000 99%);mask-image:linear-gradient(#000 72%,#0000 99%)}
+  /* la sombra del dintel sustituye al velo crema: la cabecera baja hacia la sala */
+  .hero3d .sala3d::before{display:none}
+  .hero3d .sala3d::after{height:50%;background:linear-gradient(#5F1C22 0%,#5F1C22e0 20%,#5F1C2280 52%,#5F1C2200 100%)}
+  .hero3d .h1-muro{color:#FBF6F0;text-shadow:0 2px 14px #3a0f1499}
+  .hero3d .h1-muro span{color:var(--amarillo)}
+  .hero3d .sala-etiqueta{box-shadow:0 2px 8px #0005}
+}
+@media (max-width:760px){html:not([data-fondo]) .portada.hero3d h1.h1-muro{color:#FBF6F0}}
+
+/* ===== v12 · la cabecera flota sobre la sala: el vino se disuelve en la estancia, sin franja ni borde ===== */
+.cab.sobre{background:transparent;border-bottom-color:transparent;transition:background-color .35s,box-shadow .35s,border-color .35s}
+.cab.sobre.solida{background:var(--vino-osc);border-bottom-color:#00000033;box-shadow:0 8px 22px -12px #000a}
+.portada.hero3d{margin-top:calc(-1 * var(--alto-barra,4.25rem))}
+.hero3d .sala3d{height:calc(100svh - var(--alto-cab,6.6rem) + var(--alto-barra,4.25rem))}
+/* el vino de la cabecera continúa dentro y se funde con el techo */
+.hero3d .sala3d::before{display:block;mix-blend-mode:normal;height:calc(var(--alto-barra,4.25rem) + clamp(120px,20vh,200px));
+  background:linear-gradient(#5F1C22 0,#5F1C22f2 calc(var(--alto-barra,4.25rem) * .55),#5F1C22bf var(--alto-barra,4.25rem),#5F1C2259 calc(var(--alto-barra,4.25rem) + 70px),#5F1C2200 100%)}
+@media (max-width:760px){
+  .hero3d .sala3d{height:calc(min(70svh,600px) + var(--alto-barra,4.25rem));min-height:calc(440px + var(--alto-barra,4.25rem))}
+  .hero3d .sala3d::before{display:none}
+  .hero3d .sala3d::after{height:calc(50% + var(--alto-barra,4.25rem));background:linear-gradient(#5F1C22 0,#5F1C22 var(--alto-barra,4.25rem),#5F1C22d9 calc(var(--alto-barra,4.25rem) + 18%),#5F1C2273 calc(var(--alto-barra,4.25rem) + 40%),#5F1C2200 100%)}
+  .hero3d .h1-muro{top:calc(var(--alto-barra,4.25rem) + 1.1rem)}
+}
+/* v12b · los campos tinta también cortan con canto de melamina (la regla v6 valía solo para el vino) */
+.campo-tinta{position:relative}
+.campo-tinta::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;z-index:2;pointer-events:none;
+  background:linear-gradient(#F4F1EA 0 3px,#0000 3px 11px,#F4F1EA 11px),radial-gradient(circle,#8C6B45 0 1px,#0000 1.4px) 0 0/5px 4px,radial-gradient(circle,#E8D2AE 0 1px,#0000 1.4px) 2px 2px/6px 5px,#C9A57A}
+html[data-fondo=lineas] .campo-tinta::after{display:none}
+/* v12c · el vino es sólido bajo todo el menú y se disuelve ya sobre la pared lisa */
+.hero3d .sala3d::before{height:calc(var(--alto-barra,4.25rem) + clamp(150px,24vh,230px));
+  background:linear-gradient(#5F1C22 0,#5F1C22 calc(var(--alto-barra,4.25rem) + 34px),#5F1C22b8 calc(var(--alto-barra,4.25rem) + 80px),#5F1C2252 calc(var(--alto-barra,4.25rem) + 135px),#5F1C2200 100%)}
+
+/* ===== v13 · el vino de la cabecera se queda arriba (no toca el H1) y los campos negros se funden con sus vecinos ===== */
+.hero3d .sala3d::before{height:calc(var(--alto-barra,4.25rem) + 80px);
+  background:linear-gradient(#5F1C22 0,#5F1C22 calc(var(--alto-barra,4.25rem) - 4px),#5F1C228c calc(var(--alto-barra,4.25rem) + 26px),#5F1C2200 100%)}
+
+/* fundido: rampa cálida (papel → madera oscura → tinta) en lugar de canto */
+.campo-tinta{--antes:var(--nave);--despues:var(--nave);--fundido:clamp(130px,18vh,210px);position:relative;isolation:isolate}
+.campo-tinta::after{display:none}
+.campo-tinta::before,.campo-tinta>.fundido-pie{content:"";position:absolute;left:0;right:0;height:var(--fundido);z-index:0;pointer-events:none}
+.campo-tinta::before{top:0;background:linear-gradient(var(--antes) 0%,color-mix(in oklab,var(--antes) 62%,#7a5640) 22%,color-mix(in oklab,#7a5640 55%,#3a2420) 48%,color-mix(in oklab,#3a2420 50%,var(--tinta)) 74%,var(--tinta) 100%)}
+.campo-tinta>.fundido-pie{bottom:0;background:linear-gradient(0deg,var(--despues) 0%,color-mix(in oklab,var(--despues) 62%,#7a5640) 22%,color-mix(in oklab,#7a5640 55%,#3a2420) 48%,color-mix(in oklab,#3a2420 50%,var(--tinta)) 74%,var(--tinta) 100%)}
+.campo-tinta>*:not(.fundido-pie){position:relative;z-index:1}
+.nave-foto.campo-tinta{--antes:#EFE8DD;padding-top:calc(var(--fundido) * .75);padding-bottom:calc(var(--fundido) * .75)}
+.taller-v5.campo-tinta{--antes:var(--vino);padding-top:calc(var(--fundido) * .8);padding-bottom:calc(var(--fundido) * .8)}
+/* la portada ya no cierra con canto: se funde con la nave */
+.hero3d .familias-carrusel::after{display:none}
+.hero3d .familias-carrusel{padding-bottom:1.6rem}
+@media (max-width:760px){.portada.hero3d::before{display:none}.portada.hero3d{padding-bottom:0}}
+.puertas.campo-vino::after{display:none}
+/* v13b · los tonos medios de la rampa dependen del vecino: madera para el papel, rojo oscuro para el vino */
+.campo-tinta::before{background:linear-gradient(var(--antes) 0%,color-mix(in oklab,var(--antes) 62%,var(--medio-a,#7a5640)) 22%,color-mix(in oklab,var(--medio-a,#7a5640) 55%,var(--medio-b,#3a2420)) 48%,color-mix(in oklab,var(--medio-b,#3a2420) 50%,var(--tinta)) 74%,var(--tinta) 100%)}
+.taller-v5.campo-tinta{--medio-a:#5e2028;--medio-b:#33171b}
+
+/* ===== v14 · fuera el negro: los campos «tinta» pasan a madera clara (arena + veta de roble apenas insinuada) ===== */
+.campo-tinta{--arena:#E8DBC6;
+  background:linear-gradient(#E8DBC6eb,#E8DBC6eb),url(img/pbr/roble-col.webp) center/680px repeat;color:var(--tinta)}
+/* transición corta: los tonos ya son vecinos, basta un velo del color anterior y del siguiente */
+.campo-tinta::before{height:90px;background:linear-gradient(var(--antes),#0000)}
+.campo-tinta>.fundido-pie{height:90px;background:linear-gradient(0deg,var(--despues),#0000)}
+.nave-foto.campo-tinta{padding-top:clamp(3rem,7vw,5.5rem);padding-bottom:clamp(3rem,7vw,5.5rem)}
+/* del vino de Puertas se pasa con su canto de melamina, como en el resto de campos vino */
+.puertas.campo-vino::after{display:block}
+.taller-v5.campo-tinta{padding-top:clamp(4rem,9vw,7.5rem);padding-bottom:clamp(4rem,9vw,7.5rem)}
+.taller-v5.campo-tinta::before{display:none}
+/* textos que eran claros sobre negro */
+.campo-tinta h2,.nave-texto h2,.mini h3{color:#21171A}
+.nave-texto p,.taller-v5 .entradilla,.mini>p,.mini .entradilla{color:#4a3a33}
+.leyenda-pines li{color:#3a2a24}
+.nave-texto .enlace{color:var(--vino-osc)}
+.pines li{box-shadow:0 0 0 5px #ffffffb3,0 6px 14px #0004}
+.mini input[type=range]{accent-color:var(--vino)}
+.mini-mat label{border-color:#1e141633;background:#ffffff59}
+.mini-mat label:has(input:checked){border-color:var(--vino);background:#fff;box-shadow:0 0 0 1px var(--vino)}
+.mini-mat label:has(input:focus-visible){outline-color:var(--vino)}
+.mini-precio small{color:#6f625c}
+.orden{box-shadow:0 18px 36px -24px #3a2414aa}
+/* v14b · la foto trae una viñeta oscura horneada (marco de dron): sobre madera clara se recorta con una elipse centrada en la nave */
+.campo-tinta .nave-img>img{-webkit-mask-image:radial-gradient(ellipse 50% 56% at 53% 42%,#000 58%,#0000 100%);mask-image:radial-gradient(ellipse 50% 56% at 53% 42%,#000 58%,#0000 100%);-webkit-mask-composite:source-over;mask-composite:add}
+.campo-tinta .nave-img>img{-webkit-mask-image:radial-gradient(ellipse 49% 49% at 51% 49%,#000 52%,#0000 100%);mask-image:radial-gradient(ellipse 49% 49% at 51% 49%,#000 52%,#0000 100%)}

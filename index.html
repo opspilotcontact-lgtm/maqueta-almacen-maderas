@@ -25,10 +25,47 @@
 ]}
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+/* pantalla de carga: el portón de la nave. En línea para que se pinte antes que nada */
+.carga{display:none}
+html.js .carga{display:block;position:fixed;inset:0;z-index:1000}
+html.cargando{overflow:hidden}
+.carga .hoja{position:absolute;top:0;bottom:0;width:50.5%;background:#5F1C22 repeating-linear-gradient(90deg,#0000 0 calc(20% - 2px),#00000026 calc(20% - 2px) 20%);transition:transform .95s cubic-bezier(.75,0,.2,1)}
+.carga .izq{left:0}.carga .der{right:0}
+.carga .hoja::after{content:"";position:absolute;top:0;bottom:0;width:12px;background:linear-gradient(90deg,#F4F1EA 0 3px,#C9A57A 3px 9px,#F4F1EA 9px)}
+.carga .izq::after{right:0}.carga .der::after{left:0}
+.carga-centro{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .35s,transform .35s}
+.carga-placa{display:flex;flex-direction:column;align-items:center;gap:1.1rem;padding:2rem 2.4rem 1.6rem;background:#5F1C22;box-shadow:0 0 0 1px #ffffff14,0 18px 40px -18px #000c}
+.carga-centro .medallon{width:96px;height:96px;animation:carga-latido 1.6s ease-in-out infinite}
+.carga-centro .letras{height:30px;width:auto}
+.carga-barra{display:block;width:220px;height:5px;background:#ffffff26;overflow:hidden}
+.carga-barra i{display:block;height:100%;width:8%;background:#FFDB00;transition:width .45s ease}
+.carga-centro small{font:500 .82rem/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F1DED8b3}
+.carga.abierta .izq{transform:translateX(-101%)}.carga.abierta .der{transform:translateX(101%)}
+.carga.abierta .carga-centro{opacity:0;transform:scale(.96)}
+@keyframes carga-latido{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.carga .hoja{transition:opacity .5s}.carga.abierta .hoja{transform:none;opacity:0}.carga-centro .medallon{animation:none}}
+</style>
 </head>
 <body>
+<div class="carga" id="carga" aria-hidden="true">
+  <div class="hoja izq"></div><div class="hoja der"></div>
+  <div class="carga-centro"><div class="carga-placa">
+    <img class="medallon" src="img/medallon.svg" alt="" width="96" height="96">
+    <img class="letras" src="img/logotipo-claro.svg" alt="" width="214" height="30">
+    <span class="carga-barra"><i></i></span>
+    <small>Abriendo la nave</small>
+  </div></div>
+</div>
+<script>(function(){var d=document.documentElement,c=document.getElementById("carga");if(!c)return;d.classList.add("cargando");
+var b=c.querySelector(".carga-barra i"),ok={f:0,p:0,s:document.querySelector(".sala3d")?0:1},abierto=false;
+function avanza(){b.style.width=(12+(ok.f?22:0)+(ok.p?30:0)+(ok.s?36:0))+"%";if(ok.f&&ok.p&&ok.s)abrir()}
+function abrir(){if(abierto)return;abierto=true;b.style.width="100%";setTimeout(function(){c.classList.add("abierta");d.classList.remove("cargando");dispatchEvent(new Event("carga-abierta"));setTimeout(function(){c.remove()},1100)},280)}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){ok.f=1;avanza()});else ok.f=1;
+addEventListener("load",function(){ok.p=1;avanza()});addEventListener("sala-lista",function(){ok.s=1;avanza()});
+setTimeout(abrir,9000);avanza()})()</script>
 <div class="franja">Propuesta de web en revisión · la web oficial sigue en <a href="https://juradoolmo.com/">juradoolmo.com</a></div>
-<header class="cab">
+<header class="cab sobre">
   <div class="wrap">
     <a class="marca" href="./" aria-label="Jurado Olmo, inicio"><img class="disco" src="img/medallon.svg" alt="" width="42" height="42"><img class="letras" src="img/logotipo-claro.svg" alt="Jurado Olmo" width="200" height="28"></a>
     <nav class="nav" aria-label="Principal">
@@ -47,8 +84,9 @@
 <section class="portada hero3d">
   <div class="sala3d">
     <h1 class="h1-muro">Almacén de maderas <span>y taller en Pozoblanco</span></h1>
+    <div class="sala-etiquetas" aria-hidden="true"></div>
     <div class="sala-rotulo" hidden></div>
-    <p class="sala-ayuda" aria-hidden="true">Toca una pieza para entrar · arrastra para girar</p>
+    <p class="sala-ayuda" aria-hidden="true">Toca una etiqueta o una pieza · arrastra para girar</p>
   </div>
   <div class="wrap portada-pie">
     <p class="entradilla">Desde 1972 vendemos tablero, puertas, suelos, cocinas y herraje a carpinteros, constructores y a quien está arreglando su casa. Lo que no tenemos en la nave lo pedimos a fábrica, y lo que te llevas te lo cortamos y canteamos aquí mismo.</p>
@@ -57,8 +95,26 @@
       <a class="boton claro" href="tel:+34957770645">Llamar al 957 77 06 45</a>
     </div>
   </div>
+  <nav class="familias-carrusel" aria-label="Familias del almacén">
+  <div class="wrap carrusel-cab"><p class="carrusel-titulo">Recorre la sala</p><p class="carrusel-pista">Desliza: cada ficha te lleva a su sitio en la sala</p></div>
+  <ul class="sala-indice">
+      <li><a href="productos/#suelos" data-cat="suelos" data-nombre="Suelos y tarimas"><span class="ficha-foto" aria-hidden="true"></span><b>Suelos</b><small>Laminado y tarima</small></a></li>
+      <li><a href="productos/#puertas" data-cat="puertas" data-nombre="Puertas de paso"><span class="ficha-foto" aria-hidden="true"></span><b>Puertas</b><small>De paso, correderas y de armario</small></a></li>
+      <li><a href="productos/#tableros" data-cat="tableros" data-nombre="Tableros"><span class="ficha-foto" aria-hidden="true"></span><b>Tableros</b><small>Cortados y canteados a medida</small></a></li>
+      <li><a href="productos/#cocinas" data-cat="cocinas" data-nombre="Cocinas y electrodomésticos"><span class="ficha-foto" aria-hidden="true"></span><b>Cocinas</b><small>Y electrodomésticos</small></a></li>
+      <li><a href="productos/#armarios" data-cat="armarios" data-nombre="Armarios"><span class="ficha-foto" aria-hidden="true"></span><b>Armarios</b><small>Dormitorio y pasillo</small></a></li>
+      <li><a href="productos/#herrajes" data-cat="herrajes" data-nombre="Herrajes y manivelas"><span class="ficha-foto" aria-hidden="true"></span><b>Herrajes</b><small>Bisagras, guías y manivelas</small></a></li>
+      <li><a href="productos/#molduras" data-cat="molduras" data-nombre="Molduras y rodapiés"><span class="ficha-foto" aria-hidden="true"></span><b>Molduras</b><small>Rodapiés y tapajuntas</small></a></li>
+      <li><a href="productos/#maquinaria" data-cat="maquinaria" data-nombre="Maquinaria"><span class="ficha-foto" aria-hidden="true"></span><b>Maquinaria</b><small>Nueva y de ocasión</small></a></li>
+      <li><a href="productos/#herramientas" data-cat="herramientas" data-nombre="Herramientas"><span class="ficha-foto" aria-hidden="true"></span><b>Herramientas</b><small>Para el taller y la obra</small></a></li>
+      <li><a href="productos/#ferreteria" data-cat="ferreteria" data-nombre="Ferretería y tornillería"><span class="ficha-foto" aria-hidden="true"></span><b>Ferretería</b><small>Tornillería para madera</small></a></li>
+      <li><a href="productos/#barnices" data-cat="barnices" data-nombre="Colas, barnices y químicos"><span class="ficha-foto" aria-hidden="true"></span><b>Barnices</b><small>Colas y tratamientos</small></a></li>
+      <li><a href="productos/#cubiertas" data-cat="cubiertas" data-nombre="Cubiertas, paredes y techos"><span class="ficha-foto" aria-hidden="true"></span><b>Cubiertas</b><small>Panel sándwich y techos</small></a></li>
+      <li><a href="productos/#decoracion" data-cat="decoracion" data-nombre="Decoración"><span class="ficha-foto" aria-hidden="true"></span><b>Decoración</b><small>Para terminar la casa</small></a></li>
+  </ul>
+</nav>
 </section>
-<div class="familias-tira"><div class="wrap"><nav aria-label="Familias del almacén"><p class="sala-indice">Entra por <a href="productos/#suelos" data-cat="suelos" data-nombre="Suelos y tarimas">Suelos</a>, <a href="productos/#puertas" data-cat="puertas" data-nombre="Puertas de paso">puertas</a>, <a href="productos/#herrajes" data-cat="herrajes" data-nombre="Herrajes y manivelas">herrajes</a>, <a href="productos/#molduras" data-cat="molduras" data-nombre="Molduras y rodapiés">molduras</a>, <a href="productos/#cocinas" data-cat="cocinas" data-nombre="Cocinas y electrodomésticos">cocinas</a>, <a href="productos/#armarios" data-cat="armarios" data-nombre="Armarios">armarios</a>, <a href="productos/#tableros" data-cat="tableros" data-nombre="Tableros">tableros</a>, <a href="productos/#cubiertas" data-cat="cubiertas" data-nombre="Cubiertas, paredes y techos">cubiertas</a>, <a href="productos/#ferreteria" data-cat="ferreteria" data-nombre="Ferretería y tornillería">ferretería</a>, <a href="productos/#barnices" data-cat="barnices" data-nombre="Colas, barnices y químicos">barnices</a>, <a href="productos/#herramientas" data-cat="herramientas" data-nombre="Herramientas">herramientas</a>, <a href="productos/#maquinaria" data-cat="maquinaria" data-nombre="Maquinaria">maquinaria</a> y <a href="productos/#decoracion" data-cat="decoracion" data-nombre="Decoración">decoración</a>.</p></nav></div></div>
+
 
 <!-- 2 · La nave de verdad -->
 <section class="nave-foto campo-tinta" aria-labelledby="nave-tit">
@@ -84,6 +140,7 @@
       <a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Jurado+Olmo+Pozoblanco">Cómo llegar <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </figcaption>
   </figure>
+  <div class="fundido-pie" aria-hidden="true"></div>
 </section>
 
 <!-- 3 · Dos sitios según quién viene -->
@@ -295,6 +352,7 @@
       </div>
     </div>
   </div>
+  <div class="fundido-pie" aria-hidden="true"></div>
 </section>
 
 <!-- 7 · Maquinaria de ocasión -->
@@ -368,14 +426,17 @@
 </section>
 
 <!-- 10 · Cierre -->
-<section class="cierre campo-vino panel">
-  <img class="silueta" src="img/monograma.svg" alt="" width="540" height="540" loading="lazy">
+<section class="cierre cierre-madera panel">
+  <div class="quemado-halo" aria-hidden="true"></div>
+  <div class="quemado" aria-hidden="true"></div>
   <div class="wrap cierre-in">
+    <p class="cierre-ante">Desde 1972 · Ctra. de Añora, km 1,6 · Pozoblanco</p>
     <h2>Pregúntanos por lo que buscas</h2>
     <p class="entradilla">Llámanos o escríbenos y te decimos si está en la nave, cuándo llega y cuánto cuesta.</p>
+    <a class="cierre-tel" href="tel:+34957770645"><svg aria-hidden="true"><use href="#i-phone"/></svg>957 77 06 45</a>
     <div class="portada-botones">
-      <a class="boton amarillo" href="tel:+34957770645">957 77 06 45</a>
-      <a class="boton claro" href="mailto:maderas@juradoolmo.es">maderas@juradoolmo.es</a>
+      <a class="boton vino" href="mailto:maderas@juradoolmo.es">Escríbenos: maderas@juradoolmo.es</a>
+      <a class="boton claro" href="https://www.google.com/maps/search/?api=1&amp;query=Jurado%20Olmo%20Ctra.%20de%20A%C3%B1ora%20km%201%2C6%20Pozoblanco" rel="noopener">Cómo llegar a la nave</a>
     </div>
   </div>
 </section>
@@ -383,6 +444,10 @@
 
 <footer class="pie">
   <div class="wrap">
+    <div class="pie-marca">
+      <img src="img/logotipo-claro.svg" alt="Jurado Olmo" width="400" height="56" loading="lazy">
+      <p>Almacén de maderas y taller<br><b>Pozoblanco · desde 1972</b></p>
+    </div>
     <div class="cols">
       <div><h3>Jurado Olmo</h3><p>Almacén de maderas y taller desde 1972.<br>Ctra. de Añora, km 1,6 · 14400 Pozoblanco (Córdoba)</p></div>
       <div><h3>Contacto</h3><p><a href="tel:+34957770645">957 77 06 45</a><br><a href="mailto:maderas@juradoolmo.es">maderas@juradoolmo.es</a></p></div>
@@ -397,5 +462,10 @@
 <script src="js/dibujo.js" defer></script>
 <script src="js/home.js" defer></script>
 <script type="module" src="js/sala3d.js"></script>
+<script>(function(){var c=document.querySelector(".cab"),b=c&&c.previousElementSibling,s=document.querySelector(".hero3d .sala3d"),R=document.documentElement.style;
+function m(){var hc=c?c.offsetHeight:0,h=hc+(b&&b.offsetTop===0?b.offsetHeight:0);R.setProperty("--alto-cab",h+"px");R.setProperty("--alto-barra",hc+"px")}
+/* la cabecera flota sobre la sala y se vuelve vino sólido al dejarla atrás */
+function f(){if(!c)return;if(!s){c.classList.add("solida");return}c.classList.toggle("solida",s.getBoundingClientRect().bottom<c.offsetHeight+80)}
+m();f();addEventListener("resize",function(){m();f()});addEventListener("scroll",f,{passive:true})})()</script>
 </body>
 </html>
