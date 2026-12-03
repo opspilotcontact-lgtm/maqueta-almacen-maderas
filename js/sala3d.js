@@ -401,9 +401,28 @@ async function iniciar() {
     capaEt.appendChild(a); etiquetas[cat] = { el: a, w: 0, h: 0 };
   });
   const v = new THREE.Vector3();
-  function colocarEtiquetas() {
+  function zonaH1() {
+    if (!h1 || enMuro) return null;
+    const hr = h1.getBoundingClientRect(), br = host.getBoundingClientRect();
+    return { x0: hr.left - br.left, x1: hr.right - br.left, y0: hr.top - br.top - 6, y1: hr.bottom - br.top + 8 };
+  }
+  // el cartel amarillo de la familia activa: nunca encima del H1 ni fuera de la pantalla
+  function colocarRotulo() {
+    if (!activo) return null;
+    const W = host.clientWidth, H = host.clientHeight, g = grupos[activo];
+    v.copy(g.userData.ancla); v.y += g.position.y; v.project(camera);
+    let x = ((v.x + 1) / 2) * W, y = ((1 - v.y) / 2) * H;
+    const rw = rotulo.offsetWidth || 140, rh = rotulo.offsetHeight || 56, z = zonaH1();
+    x = Math.min(W - rw / 2 - 8, Math.max(rw / 2 + 8, x));
+    if (z && y - rh - 8 < z.y1 && x + rw / 2 > z.x0 && x - rw / 2 < z.x1) y = z.y1 + rh + 8;
+    y = Math.min(H - 8, Math.max(rh + 8, y));
+    rotulo.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
+    return { x0: x - rw / 2 - 6, x1: x + rw / 2 + 6, y0: y - rh - 12, y1: y + 6 };
+  }
+  function colocarEtiquetas(rr) {
     const W = host.clientWidth, H = host.clientHeight, puestas = [];
-    if (h1 && !enMuro) { const hr = h1.getBoundingClientRect(), br = host.getBoundingClientRect(); puestas.push({ x0: hr.left - br.left, x1: hr.right - br.left, y0: hr.top - br.top - 6, y1: hr.bottom - br.top + 8 }); }
+    const z = zonaH1(); if (z) puestas.push(z);
+    if (rr) puestas.push(rr);
     PRIORIDAD.forEach((cat) => {
       const e = etiquetas[cat]; if (!e) return;
       if (!e.w) { e.w = e.el.offsetWidth; e.h = e.el.offsetHeight; }
@@ -529,11 +548,7 @@ async function iniciar() {
       g.visible = u.caida < 0.999;
     });
     renderer.render(scene, camera);
-    colocarEtiquetas();
-    if (activo) {
-      v.copy(grupos[activo].userData.ancla); v.y += grupos[activo].position.y; v.project(camera);
-      rotulo.style.transform = `translate(${((v.x + 1) / 2) * host.clientWidth}px, ${((1 - v.y) / 2) * host.clientHeight}px) translate(-50%, -100%)`;
-    }
+    colocarEtiquetas(colocarRotulo());
     if (sigue) pedir();
   }
   try { retratos(); } catch (e) { console.warn('retratos', e); }
