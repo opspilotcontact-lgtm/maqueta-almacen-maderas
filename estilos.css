@@ -99,3 +99,11 @@ section{position:relative}
 .pie .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:2rem}
 .pie h3{color:#fff;font-size:1.2rem;margin-bottom:.6rem}
 .pie small{display:block;margin-top:2.5rem;opacity:.75;max-width:none}
+
+/* ===== v6 · fondos: fuera las rayas; el color va liso y los cortes son cantos de tablero ===== */
+.campo-vino.panel{background-image:none}
+html[data-fondo=lineas] .campo-vino.panel{background-image:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#00000022 calc(12.5% - 1px) 12.5%)}
+/* el borde de cada campo de color es el canto de un tablero de melamina: blanco, alma de aglomerado, blanco */
+.campo-vino{position:relative}
+.campo-vino::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(#F4F1EA 0 3px,#0000 3px 11px,#F4F1EA 11px),radial-gradient(circle,#8C6B45 0 1px,#0000 1.4px) 0 0/5px 4px,radial-gradient(circle,#E8D2AE 0 1px,#0000 1.4px) 2px 2px/6px 5px,#C9A57A;pointer-events:none}
+html[data-fondo=lineas] .campo-vino::after{display:none}

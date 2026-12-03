@@ -432,3 +432,16 @@
 .pila-cantos .nom{white-space:nowrap}
 .l-tienda .lugar-foto{margin-bottom:3.5rem}
 @media (max-width:860px){.lugar-foto .etiqueta-r{position:relative;right:auto;bottom:auto;margin:-1.25rem .75rem 0 auto;width:fit-content}}
+
+/* ===== v6 · portada clara (por defecto): la sala sobre el papel de la nave, el vino en los botones y el canto ===== */
+html:not([data-fondo]) .portada.campo-vino{background:#EFE8DD;color:var(--tinta)}
+html:not([data-fondo]) .portada h1{color:var(--tinta)}
+html:not([data-fondo]) .portada .entradilla{color:#3A2A26}
+html:not([data-fondo]) .portada .boton.amarillo{background:var(--vino);color:#fff}
+html:not([data-fondo]) .portada .boton.claro{color:var(--vino-osc)}
+html:not([data-fondo]) .portada .sala-indice{color:#5a4a44}
+html:not([data-fondo]) .portada .sala-indice a{color:var(--vino-osc);text-decoration-color:#8e333666}
+html:not([data-fondo]) .portada .sala-indice a:hover,html:not([data-fondo]) .portada .sala-indice a:focus-visible,html:not([data-fondo]) .portada .sala-indice a.activa{color:var(--tinta)}
+html:not([data-fondo]) .portada .sala-ayuda{color:#6f625c}
+.sala3d::before{content:"";position:absolute;left:12%;right:8%;bottom:6%;height:22%;background:radial-gradient(closest-side,#3e14183d,#0000);pointer-events:none}
+html[data-fondo] .sala3d::before{background:radial-gradient(closest-side,#00000038,#0000)}
